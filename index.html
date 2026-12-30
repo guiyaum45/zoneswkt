@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zones WKT</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/logo.js" defer></script>
+  <script src="assets/js/parse-gpx.js" defer></script>
+  <script src="assets/js/parse-fit.js" defer></script>
+  <script src="assets/js/stats.js" defer></script>
+  <script src="assets/js/render.js" defer></script>
+  <script src="assets/js/settings.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="settings">
+    <details>
+      <summary>Réglages</summary>
+      <div class="row"><label>FTP (W)<input id="ftp" type="number"></label>
+        <label class="wide">Calcul FCMax<select id="formula">
+          <option value="libre">Libre</option>
+          <option value="londeree">Formule de Londeree</option>
+          <option value="tanaka">Formule de Tanaka</option>
+          <option value="gellish">Formule de Gellish</option>
+        </select><span class="hint" id="eq"></span></label>
+        <label>Âge<input id="age" type="number" min="1" max="120"></label>
+        <label>FC max<input id="hmax" type="number"></label>
+        <label>FC repos<input id="hrest" type="number"></label></div>
+      <div class="zones">
+        <fieldset>
+          <legend>Zone 1</legend>
+          <span></span><i>–</i><input id="e1" readonly tabindex="-1" aria-label="Fin zone 1 (bpm)"></fieldset>
+        <fieldset>
+          <legend>Zone 2</legend>
+          <input id="h2" type="number" aria-label="Début zone 2 (bpm)">
+          <i>–</i>
+          <input id="e2" readonly tabindex="-1" aria-label="Fin zone 2 (bpm)">
+        </fieldset>
+        <fieldset>
+          <legend>Zone 3</legend>
+          <input id="h3" type="number" aria-label="Début zone 3 (bpm)">
+          <i>–</i>
+          <input id="e3" readonly tabindex="-1" aria-label="Fin zone 3 (bpm)">
+        </fieldset>
+        <fieldset>
+          <legend>Zone 4</legend>
+          <input id="h4" type="number" aria-label="Début zone 4 (bpm)">
+          <i>–</i>
+          <input id="e4" readonly tabindex="-1" aria-label="Fin zone 4 (bpm)">
+        </fieldset>
+        <fieldset>
+          <legend>Zone 5</legend>
+          <input id="h5" type="number" aria-label="Début zone 5 (bpm)"><i>–</i><span></span></fieldset>
+      </div>
+      <p class="hint">Avec la formule de Karvonen, les zones sont calculées avec la FC Réserve. Sinon on applique
+        la formule classique.</p>
+      <div class="actions">
+        <button type="button" id="save" class="ghost">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+            <path d="M8 3v5h7V3M7 21v-7h10v7"/>
+          </svg>
+          Enregistrer
+        </button>
+        <span id="saved" role="status"></span>
+      </div>
+    </details>
+  </section>
+  <form id="f" novalidate>
+    <label>Nom de la séance<input id="name" placeholder="My workout"></label>
+    <label>Fichier (GPX/FIT)<input id="file" type="file" accept=".gpx,.fit"></label>
+    <button>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="m21 15-5-5L5 21"/>
+      </svg>
+      Générer l’image
+    </button>
+    <p id="msg" role="alert"></p>
+  </form>
+  <section class="out" id="out" hidden>
+    <canvas id="c" width="1800" height="1050" aria-label="Statistiques de la séance"></canvas>
+    <button type="button" id="dl">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/>
+      </svg>
+      Télécharger
+    </button>
+    <p class="hint" id="hint">Vous pouvez aussi faire un clic droit ou un appui long sur l’image pour
+      l’enregistrer.</p>
+  </section>
+</main>
+</body>
+</html>
